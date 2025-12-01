@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+    <style>
+        #output {
+            padding: 15px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+            width: 300px;
+            background: #f7f7f7;
+            font-family: Arial;
+            white-space: pre-line;
+        }
+        input {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h3>Тоонуудыг оруулна уу:</h3>
+
+A: <input type="number" id="a" /><br>
+B: <input type="number" id="b" /><br>
+C: <input type="number" id="c" /><br>
+D: <input type="number" id="d" /><br>
+
+<button onclick="runTasks()">Бодлого ажиллуулах</button>
+
+<div id="output"></div>
+
+<script>
+function runTasks() {
+    let out = "";
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    let c = Number(document.getElementById("c").value);
+    let d = Number(document.getElementById("d").value);
+
+    if (isNaN(a) || isNaN(b) || isNaN(c) || isNaN(d)) {
+        document.getElementById("output").innerText = "Бүх тоог зөв оруулна уу!";
+        return;
+    }
+
+   
+    let sumEven = 0;
+    for (let i = 1; i <= 10; i++) {
+        if (i % 2 === 0) sumEven += i;
+    }
+    out += "1–10 хүртэлх тэгш тоонуудын нийлбэр = " + sumEven + "\n\n";
+    out += "1–20 хүртэлх сондгой тоонууд:\n";
+    for (let i = 1; i <= 20; i++) {
+        if (i % 2 !== 0) out += i + " ";
+    }
+    out += "\n\n";
+    let minNum = Math.min(a, b, c, d);
+    out += "Оруулсан тоонуудын хамгийн бага = " + minNum + "\n\n";
+    function isPrime(n) {
+        if (n <= 1) return false;
+        for (let i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i === 0) return false;
+        }
+        return true;
+    }
+
+    if (isPrime(a)) {
+        out += a + " анхны тоо мөн\n";
+    } else {
+        out += a + " анхны тоо биш\n";
+    }
+
+    document.getElementById("output").innerText = out;
+}
+</script>
+
+</body>
+</html>
